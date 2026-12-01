@@ -8,4 +8,4 @@
 
 The original game and contributor credits remain in place. Deployment and portfolio updates follow a review of the playable refactor.
 
-The intro, first room, and movement are verified. Key collection and the exit flow are still pending.
+The intro, first room, movement, key collection, final door, and escape ending have been verified on the live site.

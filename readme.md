@@ -23,7 +23,7 @@ The current game controls require a keyboard and mouse. The intro adapts to smal
 
 ## Refactor status
 
-Webpack 5 and Three.js 0.125 build on current Node without the old OpenSSL compatibility flag. Custom game models and controls are normal module exports. The cinematic intro, first room, movement, and objective display have been checked in a browser; the full key and escape sequence still needs a playthrough. The build warns about large original image and audio assets.
+Webpack 5 and Three.js 0.125 build on current Node without the old OpenSSL compatibility flag. Custom game models and controls are normal module exports. The cinematic intro, movement, key collection, final door, and escape ending have been played through on the live GitHub Pages site. The build warns about large original image and audio assets.
 
 ## Credits and license
 

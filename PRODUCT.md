@@ -17,4 +17,4 @@ The Experiment is a 3D browser escape game created in 2020 by Chris H., DJZ, Eth
 4. Separate rendering, movement, game rules, sound, and UI so each can be changed safely.
 5. Verify the opening room and complete escape path in a browser.
 
-The selected visual direction is cinematic survival horror: restrained typography, dark atmosphere, and clear prompts over the original 3D scene. The build, intro, collision guard, and first-room verification are complete on the local refactor branch. The full escape path remains to be verified.
+The selected visual direction is cinematic survival horror: restrained typography, dark atmosphere, and clear prompts over the original 3D scene. The build, intro, collision guard, and complete key-to-exit route are verified on the live GitHub Pages site.
