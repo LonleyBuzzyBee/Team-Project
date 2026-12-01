@@ -190,7 +190,6 @@ let keyFlag = false;
 function render() {
 
 	checkStoryTriggers(cam, scene);
-	soundChange(cam);
 	scene.children[1].position.x = cam.position.x;
 	scene.children[1].position.z = cam.position.z;
 

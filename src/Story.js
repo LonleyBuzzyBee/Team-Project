@@ -97,14 +97,14 @@ export function checkStoryTriggers(cam, scene) {
       if (scene.children[13].rotation.y < 3) {
         scene.children[13].rotation.y += .04;
       }
-      else {
+      else if (!escaped) {
         $("#credits p").text("You Escaped");
         escaped = true;
 
 
         if (!endMusicFlag) {
           endMusicFlag = true;
-          soundMetal.isPlaying = false;
+          soundMetal?.stop();
         }
 
 
@@ -212,11 +212,6 @@ export function soundChange(cam) {
         someFlag6 = true;
         addAudio("./assets/sounds/door_open.mp3", .4, false);
         addAudio("./assets/sounds/intro_song.mp3", .5, true);
-      }
-      else {
-        soundMetal.setVolume(0);
-        $("#credits p").text("You Escaped");
-        escaped = true;
       }
     } else {
       if (someFlag7 === false) {
