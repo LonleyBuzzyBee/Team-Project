@@ -7,7 +7,6 @@ import "./sounds/team-week-game-metal.mp3"; import "./sounds/happy-end.mp3";
 import "./images/outside.png"; import "./images/trees.jpg";
 import "./images/disturbed.jpg"; import "./images/doorbricks.jpg";
 import * as THREE from 'three';
-import { cam } from './main.js';
 
 
 var endGameTimerStarted = false;
@@ -28,15 +27,21 @@ let thirdDoorOpened = false;
 let endMusicFlag = false;
 let happyFlag = false;
 let soundMetal;
+let audioListener;
 
 
 let storyPoints = [0, 0, 0, 0, 0, 0];
 
-var addAudio = function (soundString, vol, loop) {
-  let listener = new THREE.AudioListener();
-  cam.add(listener);
+function getAudioListener(cam) {
+  if (!audioListener) {
+    audioListener = new THREE.AudioListener();
+    cam.add(audioListener);
+  }
+  return audioListener;
+}
 
-  let sound = new THREE.Audio(listener);
+function addAudio(cam, soundString, vol, loop) {
+  let sound = new THREE.Audio(getAudioListener(cam));
   let audioLoader = new THREE.AudioLoader();
 
   audioLoader.load(soundString, function (buffer) {
@@ -45,17 +50,13 @@ var addAudio = function (soundString, vol, loop) {
     sound.setVolume(vol);
     sound.play();
   });
-};
+}
 
 export function checkStoryTriggers(cam, scene) {
   if ((cam.position.x > 1800 && cam.position.x < 2000) && (cam.position.z > 250 && cam.position.z < 500) && (scene.children[3].rotation.y >= -1.8)) {
     scene.children[3].rotation.y -= .03;
-    // if (endGameTimerStarted == false) {
-    //   gameOver();
-    //   endGameTimerStarted = true;
-    // }
     if (!firstDoorOpened) {
-      addAudio('./assets/sounds/door_open.mp3', .6, false);
+      addAudio(cam, './assets/sounds/door_open.mp3', .6, false);
       firstDoorOpened = true;
     }
   }
@@ -63,7 +64,7 @@ export function checkStoryTriggers(cam, scene) {
   else if (cam.position.x < -2100 && cam.position.z > 900 && scene.children[7].rotation.y <= 1.8) {
     scene.children[7].rotation.y += .02;
     if (!secondDoorOpened) {
-      addAudio('./assets/sounds/door_open.mp3', .6, false);
+      addAudio(cam, './assets/sounds/door_open.mp3', .6, false);
       secondDoorOpened = true;
     }
   }
@@ -86,7 +87,7 @@ export function checkStoryTriggers(cam, scene) {
       scene.children[11].rotation.y += .04;
     }
     if (!thirdDoorOpened) {
-      addAudio('./assets/sounds/door_open.mp3', .6, false);
+      addAudio(cam, './assets/sounds/door_open.mp3', .6, false);
       thirdDoorOpened = true;
     }
 
@@ -167,35 +168,14 @@ function startTimer(duration) {
   setInterval(timer, 1000);
 }
 
-// function gameOver() {
-//   setTimeout(function () {
-//     if (!escaped) {
-//       $('#intro').fadeIn();
-//       $('#intro').html('you died');
-//     }
-//   }, 180000);
-//   //escape timer music
-// }
-
 export function soundChange(cam) {
-
-  let displayFunction = function (str) {
-    setInterval(() => {
-
-      $("#credits p").text(str);
-
-    }, 5000);
-  };
-
-  //add audio using the name of file
-
 
 
   if (cam.position.x > 2504 && cam.position.x < 2750 && cam.position.z > -1800 && cam.position.z < -1500) {
     if (keyFlag === false) {
 
-      addAudio('./assets/sounds/metalClick.ogg', .6, false);
-      addAudio('./assets/sounds/add_item.mp3', .6, false);
+      addAudio(cam, './assets/sounds/metalClick.ogg', .6, false);
+      addAudio(cam, './assets/sounds/add_item.mp3', .6, false);
       keyFlag = true;
       storyPoints[2] = 1;
 
@@ -210,15 +190,15 @@ export function soundChange(cam) {
     if (keyFlag === true) {
       if (someFlag6 === false) {
         someFlag6 = true;
-        addAudio("./assets/sounds/door_open.mp3", .4, false);
-        addAudio("./assets/sounds/intro_song.mp3", .5, true);
+        addAudio(cam, "./assets/sounds/door_open.mp3", .4, false);
+        addAudio(cam, "./assets/sounds/intro_song.mp3", .5, true);
       }
     } else {
       if (someFlag7 === false) {
         someFlag7 = true;
-        addAudio("./assets/sounds/door_attempt.mp3", .4, false);
-        addAudio("./assets/sounds/scary_flashback.mp3", .4, false);
-        addAudio("./assets/sounds/panic_heartbeat.mp3", .5, false);
+        addAudio(cam, "./assets/sounds/door_attempt.mp3", .4, false);
+        addAudio(cam, "./assets/sounds/scary_flashback.mp3", .4, false);
+        addAudio(cam, "./assets/sounds/panic_heartbeat.mp3", .5, false);
       } else {
         storyPoints[5] = 1;
         $("#credits p").text("You need a key!");
@@ -229,14 +209,14 @@ export function soundChange(cam) {
   if (cam.position.z > 700 && someFlag3 === false) {
     someFlag3 = true;
 
-    addAudio('./assets/sounds/ambient_song.mp3', .2, true);
+    addAudio(cam, './assets/sounds/ambient_song.mp3', .2, true);
 
   }
 
   if (cam.position.x > -740 && cam.position.x < 745 && cam.position.z > -1700 && cam.position.z < -1300 && someFlag5 === false) {
     someFlag5 = true;
 
-    addAudio('./assets/sounds/panic_heartbeat.mp3', .4, false);
+    addAudio(cam, './assets/sounds/panic_heartbeat.mp3', .4, false);
     //changeMovementSpeed(700);
 
   } else if (cam.position.x > -740 && cam.position.x < 745 && cam.position.z > -1700 && cam.position.z < -1300) {
@@ -254,10 +234,7 @@ export function soundChange(cam) {
 
 
 
-      let listenerMetal = new THREE.AudioListener();
-      cam.add(listenerMetal);
-
-      soundMetal = new THREE.Audio(listenerMetal);
+      soundMetal = new THREE.Audio(getAudioListener(cam));
       let audioLoaderMetal = new THREE.AudioLoader();
 
       audioLoaderMetal.load("./assets/sounds/team-week-game-metal.mp3", function (buffer) {
@@ -280,9 +257,9 @@ export function soundChange(cam) {
   if (cam.position.x > -225 && cam.position.x < 225 && cam.position.z < 1250 && cam.position.z > 750) {
     if (someFlag === false) {
       someFlag = true;
-      addAudio('./assets/sounds/scary_flashback.mp3', .4, false);
-      addAudio('./assets/sounds/panic_heartbeat.mp3', .5, false);
-      addAudio('./assets/sounds/door_attempt.mp3', .5, false);
+      addAudio(cam, './assets/sounds/scary_flashback.mp3', .4, false);
+      addAudio(cam, './assets/sounds/panic_heartbeat.mp3', .5, false);
+      addAudio(cam, './assets/sounds/door_attempt.mp3', .5, false);
     }
   }
 
@@ -290,7 +267,7 @@ export function soundChange(cam) {
     if (someFlag2 === false) {
       someFlag2 = true;
 
-      addAudio('./assets/sounds/intro_song.mp3', .3, false);
+      addAudio(cam, './assets/sounds/intro_song.mp3', .3, false);
 
     }
   }
@@ -299,13 +276,13 @@ export function soundChange(cam) {
     if (someFlag4 === false) {
       someFlag4 = true;
       storyPoints[0] = 1;
-      addAudio('./assets/sounds/panic_heartbeat.mp3', .4, false);
+      addAudio(cam, './assets/sounds/panic_heartbeat.mp3', .4, false);
     }
   }
 
   if (escaped === true && !happyFlag) {
     happyFlag = true;
-    addAudio("./assets/sounds/happy-end.mp3", .5, true);
+    addAudio(cam, "./assets/sounds/happy-end.mp3", .5, true);
   }
 
   return storyPoints;
