@@ -1,12 +1,12 @@
 import * as THREE from 'three';
+import './styles.css';
 import { checkStoryTriggers } from "./Story.js";
 import { soundChange } from "./Story.js";
-import "./Models.js";
-import "./Three.FirstPersonControls";
+import * as models from "./Models.js";
+import { FirstPersonControls } from "./Three.FirstPersonControls.js";
 import $ from "jquery";
 import "./images/tiledfloor.jpg"; import "./images/wood1.jpg"; import "./images/wallb.jpg";
 import "./sounds/intro_song.mp3"; import "./sounds/ambient_song.mp3"; import "./sounds/steps_center.mp3"; import "./sounds/panic_heartbeat.mp3"; import "./sounds/slowing_to_slow.mp3";
-import { CameraHelper } from 'three';
 // new table texture, new wall texture
 import './images/woodtable1.jpg'; import './images/bricksseamless.jpg';
 //wheelchair textures 
@@ -84,22 +84,27 @@ var runAnim = true, mouse = { x: 0, y: 0 };
 $(document).ready(function () {
 	var gameStarted = false;
 
-	$('body').html(`<div id="intro"><img src="./assets/images/experiment-title.png"><br><br>How long has it been?<br> 
-<br>
-	I haven't had an injection since God knows when. <br>
-	<br>
-	I long for the purpose that I felt under master's loving care, and now that purpose has given way to a sense of dread.<br>
-	<br>
-	Doubt crawls through my veins where once was warmth. <br>
-	<br>
-	How long have I been within these walls... <br>
-	<br>
-	I need to find a way out.
+	$('body').html(`<div id="intro" role="button" tabindex="0" aria-label="Begin or continue The Experiment">
+		<div class="intro-shell">
+			<span class="intro-kicker">A first-person escape story</span>
+			<img class="intro-title" src="./assets/images/experiment-title.png" alt="The Experiment">
+			<div class="intro-story">
+				<p>How long has it been?</p>
+				<p>I haven't had an injection since God knows when. I long for the purpose that I felt under master's loving care, and now that purpose has given way to a sense of dread.</p>
+				<p>Doubt crawls through my veins where once was warmth. How long have I been within these walls?</p>
+				<p>I need to find a way out.</p>
+			</div>
+			<span class="intro-action">Enter the experiment <span aria-hidden="true">↗</span></span>
+			<span class="intro-help">Click or press Enter · WASD / arrow keys to move · mouse to look</span>
+		</div>
 	</div>`);
 
-	$("#intro").css("background-image", "linear-gradient( #777d78, #474d48, #000000)");
-
-	$('#intro').css({ height: HEIGHT }).on('click', function (e) {
+	$('#intro').on('keydown', function (e) {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			$(this).trigger('click');
+		}
+	}).on('click', function (e) {
 
 		e.preventDefault();
 		$(this).fadeOut();
@@ -133,7 +138,7 @@ function init() {
 	scene.add(cam);
 
 	// Camera moves with mouse, flies around with WASD/arrow keys
-	controls = new t.FirstPersonControls(cam);
+	controls = new FirstPersonControls(cam, undefined, map);
 	controls.movementSpeed = MOVESPEED;
 	controls.lookSpeed = LOOKSPEED;
 	controls.lookVertical = false; // Temporary solution; play on flat surfaces only
@@ -161,7 +166,8 @@ function init() {
 	// Display HUD
 	//$('body').append('<canvas id="radar" width="200" height="200"></canvas>');
 	//$('body').append('<div id="hud"><p>Health: <span id="health">100</span><br />Score: <span id="score">0</span></p></div>');
-	$('body').append('<div id="credits"><p></p></div>');
+	$('body').append('<div id="credits" role="status" aria-live="polite"><span class="hud-label">Objective</span><p>Find a way out</p></div>');
+	$('body').append('<div id="game-help">WASD / arrows <span>move</span> · mouse <span>look</span> · Q <span>pause</span></div>');
 
 	// Set up "hurt" flash
 	$('body').append('<div id="hurt"></div>');
@@ -191,7 +197,7 @@ function render() {
 	let whenChange = soundChange(cam);
 	if (whenChange[0] === 1 && !wheelChairFlag) {
 		wheelChairFlag = true;
-		var wheelChair2 = new t.wheelChair(-1240, 150, 190, 2);
+		var wheelChair2 = new models.wheelChair(-1240, 150, 190, 2);
 		scene.add(wheelChair2);
 	}
 	if (whenChange[2] == 1 && !keyFlag) {
@@ -238,7 +244,7 @@ export function setupScene() {
 	let ourDoors = [[1880, 250, 550, 1], [125, 250, 710, 1], [-2430, 250, 700, 1], [-2710, 250, -875, 2], [-1575, 250, -1875, 2], [2750, 275, 1125, 2]];
 
 	for (let i = 0; i < ourDoors.length; i++) {
-		let door = THREE.doorSimple(ourDoors[i][0], ourDoors[i][1], ourDoors[i][2], ourDoors[i][3]);
+		let door = models.doorSimple(ourDoors[i][0], ourDoors[i][1], ourDoors[i][2], ourDoors[i][3]);
 		scene.add(door[0]);
 		scene.add(door[1]);
 
@@ -246,16 +252,16 @@ export function setupScene() {
 
 	// Geometry: floor
 	var floor = new t.Mesh(
-		new t.CubeGeometry(units * UNITSIZE, 10, units * UNITSIZE),
-		new t.MeshLambertMaterial({ map: t.ImageUtils.loadTexture("./assets/images/tiledfloor.jpg") }),
+		new t.BoxGeometry(units * UNITSIZE, 10, units * UNITSIZE),
+		new t.MeshLambertMaterial({ map: new t.TextureLoader().load("./assets/images/tiledfloor.jpg") }),
 	);
 
 	scene.add(floor);
 
 	// Geometry: ceiling
 	var ceiling = new t.Mesh(
-		new t.CubeGeometry(units * UNITSIZE, 10, units * UNITSIZE),
-		new t.MeshLambertMaterial({ map: t.ImageUtils.loadTexture("./assets/images/tiledfloor.jpg") }),
+		new t.BoxGeometry(units * UNITSIZE, 10, units * UNITSIZE),
+		new t.MeshLambertMaterial({ map: new t.TextureLoader().load("./assets/images/tiledfloor.jpg") }),
 	);
 
 	ceiling.position.y = 750;
@@ -263,10 +269,10 @@ export function setupScene() {
 
 
 
-	var keyTable = new t.table(200, 175, 2625, -1650);
+	var keyTable = new models.table(200, 175, 2625, -1650);
 	scene.add(keyTable);
 
-	var key = new t.key(2625, 190, -1650, 1);
+	var key = new models.key(2625, 190, -1650, 1);
 	key.name = 'key2';
 	key.rotateX(Math.PI / 2);
 	scene.add(key);
@@ -288,79 +294,54 @@ export function setupScene() {
 	[-755, -995, 750, -1000, -1675], [-755, -995, 750, -2255, -1675]];
 
 	for (let i = 0; i < myWalls.length; i++) {
-		var aWall = new t.wall(myWalls[i][0], myWalls[i][1], myWalls[i][2], myWalls[i][3], myWalls[i][4]);
+		var aWall = new models.wall(myWalls[i][0], myWalls[i][1], myWalls[i][2], myWalls[i][3], myWalls[i][4]);
 		scene.add(aWall);
 	}
-	let mattress = new t.bed(1265, 100, 120, 1.5);
+	let mattress = new models.bed(1265, 100, 120, 1.5);
 	scene.add(mattress);
-	let base = new t.surgeryTable(397, 50, -1100, -7);
+	let base = new models.surgeryTable(397, 50, -1100, -7);
 	scene.add(base);
 
-	let toolsTable = new t.toolsTable(294, 0, -1446, 2);
+	let toolsTable = new models.toolsTable(294, 0, -1446, 2);
 	scene.add(toolsTable);
 
-	let table = new t.table(200, 200, -2358, 6);
+	let table = new models.table(200, 200, -2358, 6);
 	scene.add(table);
 	//-2085,-68
-	var wheelChair = new t.wheelChair(564, 150, -450, -2);
+	var wheelChair = new models.wheelChair(564, 150, -450, -2);
 	scene.add(wheelChair);
-	let chair = new t.chair(-2402, 145, -1737, -3);
+	let chair = new models.chair(-2402, 145, -1737, -3);
 	scene.add(chair);
 
-	let chair2 = new t.chair(-2085, 100, 108, 1);
+	let chair2 = new models.chair(-2085, 100, 108, 1);
 	chair2.rotateX(Math.PI / 2);
 	scene.add(chair2);
 
-	let picture1 = new t.pFrame2(709, 400, -1078, 2);
+	let picture1 = new models.pFrame2(709, 400, -1078, 2);
 	scene.add(picture1);
 
-	let picture2 = new t.pFrame3(2005, 400, 319, 2);
+	let picture2 = new models.pFrame3(2005, 400, 319, 2);
 	scene.add(picture2);
 
-	let picture3 = new t.pFrame1(-2260, 400, -245, 1);
+	let picture3 = new models.pFrame1(-2260, 400, -245, 1);
 	scene.add(picture3);
 
 
 
 	let finalWallGeo = new THREE.BoxGeometry(250, 540, 250);
-	let wallskin = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture("./assets/images/escape_texture.jpg") });
+	let wallskin = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load("./assets/images/escape_texture.jpg") });
 	let wallpiece = new THREE.Mesh(finalWallGeo, wallskin);
 	wallpiece.position.set(2875, 270, 1125);
 	scene.add(wallpiece);
 
 	//[-250, 250, 750, -5, -245]
 	let bloodyWallGeo = new THREE.BoxGeometry(500, 750, 240);
-	let bloodyskin = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture("./assets/images/bricksbloody1.jpg") });
+	let bloodyskin = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load("./assets/images/bricksbloody1.jpg") });
 	let bloodypiece = new THREE.Mesh(bloodyWallGeo, bloodyskin);
 	bloodypiece.position.set(0, 375, -125);
 	scene.add(bloodypiece);
 
 }
-
-function distance(x1, y1, x2, y2) {
-	return Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
-}
-
-function getMapSector(v) {
-	var x = Math.floor((v.x + UNITSIZE / 2) / UNITSIZE + mapW / 2);
-	var z = Math.floor((v.z + UNITSIZE / 2) / UNITSIZE + mapW / 2);
-	return { x: x, z: z };
-}
-
-/**
- * Check whether a Vector3 overlaps with a wall.
- *
- * @param v
- *   A THREE.Vector3 object representing a point in space.
- *   Passing cam.position is especially useful.
- * @returns {Boolean}
- *   true if the vector is inside a wall; false otherwise.
- */
-function checkWallCollision(v) {
-	var c = getMapSector(v);
-	return map[c.x][c.z] > 0;
-}
-
 
 function onDocumentMouseMove(e) {
 	e.preventDefault();
@@ -379,6 +360,10 @@ $(window).resize(function () {
 	}
 	if (renderer) {
 		renderer.setSize(WIDTH, HEIGHT);
+	}
+	if (controls) {
+		controls.viewHalfX = WIDTH / 2;
+		controls.viewHalfY = HEIGHT / 2;
 	}
 	$('#intro, #hurt').css({ width: WIDTH, height: HEIGHT, });
 });

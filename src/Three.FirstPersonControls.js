@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {map} from './main.js';
+import { isWallAt } from './collision.mjs';
 
 /**
  * @author mrdoob / http://mrdoob.com/
@@ -13,10 +13,10 @@ import {map} from './main.js';
  * - Changed this.update() to use this.noFly to disallow going up/down with R/F
  */
 
-var UNITSIZE = 250, mapW = 25;
+var UNITSIZE = 250;
 
 
-THREE.FirstPersonControls = function (object, domElement) {
+export const FirstPersonControls = function (object, domElement, map) {
 
 	this.object = object;
 	this.target = new THREE.Vector3(0, 0, 0);
@@ -209,26 +209,26 @@ THREE.FirstPersonControls = function (object, domElement) {
 
 			if (this.moveForward || (this.autoForward && !this.moveBackward)) {
 				this.object.translateZ(- (actualMoveSpeed + this.autoSpeedFactor));
-				if (checkWallCollision(this.object.position)) {
+				if (isWallAt(this.object.position, map, UNITSIZE)) {
 					this.object.translateZ(actualMoveSpeed + this.autoSpeedFactor);
 				}
 			}
 			if (this.moveBackward) {
 				this.object.translateZ(actualMoveSpeed);
-				if (checkWallCollision(this.object.position)) {
+				if (isWallAt(this.object.position, map, UNITSIZE)) {
 					this.object.translateZ(- actualMoveSpeed);
 				}
 			}
 
 			if (this.moveLeft) {
 				this.object.translateX(- actualMoveSpeed);
-				if (checkWallCollision(this.object.position)) {
+				if (isWallAt(this.object.position, map, UNITSIZE)) {
 					this.object.translateX(actualMoveSpeed);
 				}
 			}
 			if (this.moveRight) {
 				this.object.translateX(actualMoveSpeed);
-				if (checkWallCollision(this.object.position)) {
+				if (isWallAt(this.object.position, map, UNITSIZE)) {
 					this.object.translateX(- actualMoveSpeed);
 				}
 			}
@@ -236,13 +236,13 @@ THREE.FirstPersonControls = function (object, domElement) {
 			if (!this.noFly) {
 				if (this.moveUp) {
 					this.object.translateY(actualMoveSpeed);
-					if (checkWallCollision(this.object.position)) {
+					if (isWallAt(this.object.position, map, UNITSIZE)) {
 						this.object.translateY(- actualMoveSpeed);
 					}
 				}
 				if (this.moveDown) {
 					this.object.translateY(- actualMoveSpeed);
-					if (checkWallCollision(this.object.position)) {
+					if (isWallAt(this.object.position, map, UNITSIZE)) {
 						this.object.translateY(actualMoveSpeed);
 					}
 				}
@@ -256,22 +256,8 @@ THREE.FirstPersonControls = function (object, domElement) {
 
 			}
 
-			this.lon += this.mouseX * actualLookSpeed;
-			if (this.lookVertical) {
-				this.lat -= this.mouseY * actualLookSpeed;
-			}
-			// * this.invertVertical?-1:1;
-
-			this.lat = Math.max(- 85, Math.min(85, this.lat));
-			this.phi = (90 - this.lat) * Math.PI / 180;
-			this.theta = this.lon * Math.PI / 180;
-
 			var targetPosition = this.target,
 				position = this.object.position;
-
-			targetPosition.x = position.x + 100 * Math.sin(this.phi) * Math.cos(this.theta);
-			targetPosition.y = position.y + 100 * Math.cos(this.phi);
-			targetPosition.z = position.z + 100 * Math.sin(this.phi) * Math.sin(this.theta);
 
 		}
 
@@ -331,14 +317,3 @@ THREE.FirstPersonControls = function (object, domElement) {
 	}
 
 };
-
-function checkWallCollision(v) {
-	var c = getMapSector(v);
-	return map[c.x][c.z] > 0;
-}
-
-function getMapSector(v) {
-	var x = Math.floor((v.x + UNITSIZE / 2) / UNITSIZE + mapW / 2);
-	var z = Math.floor((v.z + UNITSIZE / 2) / UNITSIZE + mapW / 2);
-	return { x: x, z: z };
-}

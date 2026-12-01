@@ -1,16 +1,16 @@
 import * as THREE from "three";
 
 //table
-THREE.table = function (SCALE, HEIGHT, PositionX, PositionZ) {
+export const table = function (SCALE, HEIGHT, PositionX, PositionZ) {
   var tableBoardGeometry = new THREE.BoxBufferGeometry(SCALE, SCALE / 10, SCALE);
-  var tableBoardMaterial = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture("./assets/images/woodtable1.jpg") });
+  var tableBoardMaterial = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load("./assets/images/woodtable1.jpg") });
   var tableBoard = new THREE.Mesh(tableBoardGeometry, tableBoardMaterial);
   tableBoard.position.x = PositionX;
   tableBoard.position.y = HEIGHT;
   tableBoard.position.z = PositionZ;
 
   const tableLegsGeometry = new THREE.BoxBufferGeometry(SCALE / 10, tableBoard.position.y, SCALE / 10);
-  const tableLegsMaterial = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture("./assets/images/woodtable1.jpg") });
+  const tableLegsMaterial = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load("./assets/images/woodtable1.jpg") });
   const tableLeg1 = new THREE.Mesh(tableLegsGeometry, tableLegsMaterial);
   const tableLeg2 = new THREE.Mesh(tableLegsGeometry, tableLegsMaterial);
   const tableLeg3 = new THREE.Mesh(tableLegsGeometry, tableLegsMaterial);
@@ -28,15 +28,15 @@ THREE.table = function (SCALE, HEIGHT, PositionX, PositionZ) {
   return tableBoard;
 };
 
-THREE.pFrame1 = function (PositionX, PositionY, PositionZ, Orientation) {
+export const pFrame1 = function (PositionX, PositionY, PositionZ, Orientation) {
   let canvasGeo = new THREE.BoxBufferGeometry(50 * 2, 70 * 2, 6 * 2);
-  let canvasMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/flowergirl.jpg') });
+  let canvasMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/flowergirl.jpg') });
   let canvas = new THREE.Mesh(canvasGeo, canvasMesh);
   canvas.position.set(PositionX, PositionY, PositionZ);
   canvas.rotateY(Math.PI / Orientation);
 
   let frameAGeo = new THREE.BoxBufferGeometry(60 * 2, 8 * 2, 10 * 2);
-  let frameMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/woodtable1.jpg') });
+  let frameMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/woodtable1.jpg') });
   let frameTop = new THREE.Mesh(frameAGeo, frameMesh);
   let frameBottom = new THREE.Mesh(frameAGeo, frameMesh);
   let frameBGeo = new THREE.BoxBufferGeometry(10 * 2, 70 * 2, 10 * 2);
@@ -57,15 +57,15 @@ THREE.pFrame1 = function (PositionX, PositionY, PositionZ, Orientation) {
 
   return canvas;
 };
-THREE.pFrame2 = function (PositionX, PositionY, PositionZ, Orientation) {
+export const pFrame2 = function (PositionX, PositionY, PositionZ, Orientation) {
   let canvasGeo = new THREE.BoxBufferGeometry(50 * 2, 70 * 2, 6 * 2);
-  let canvasMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/skulldrawing1.jpg') });
+  let canvasMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/skulldrawing1.jpg') });
   let canvas = new THREE.Mesh(canvasGeo, canvasMesh);
   canvas.position.set(PositionX, PositionY, PositionZ);
   canvas.rotateY(Math.PI / Orientation);
 
   let frameAGeo = new THREE.BoxBufferGeometry(60 * 2, 8 * 2, 10 * 2);
-  let frameMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/woodtable1.jpg') });
+  let frameMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/woodtable1.jpg') });
   let frameTop = new THREE.Mesh(frameAGeo, frameMesh);
   let frameBottom = new THREE.Mesh(frameAGeo, frameMesh);
   let frameBGeo = new THREE.BoxBufferGeometry(10 * 2, 70 * 2, 10 * 2);
@@ -88,15 +88,15 @@ THREE.pFrame2 = function (PositionX, PositionY, PositionZ, Orientation) {
   return canvas;
 };
 
-THREE.pFrame3 = function (PositionX, PositionY, PositionZ, Orientation) {
+export const pFrame3 = function (PositionX, PositionY, PositionZ, Orientation) {
   let canvasGeo = new THREE.BoxBufferGeometry(50 * 2, 70 * 2, 6 * 2);
-  let canvasMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/stbart.jpg') });
+  let canvasMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/stbart.jpg') });
   let canvas = new THREE.Mesh(canvasGeo, canvasMesh);
   canvas.position.set(PositionX, PositionY, PositionZ);
   canvas.rotateY(Math.PI / Orientation);
 
   let frameAGeo = new THREE.BoxBufferGeometry(60 * 2, 8 * 2, 10 * 2);
-  let frameMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/woodtable1.jpg') });
+  let frameMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/woodtable1.jpg') });
   let frameTop = new THREE.Mesh(frameAGeo, frameMesh);
   let frameBottom = new THREE.Mesh(frameAGeo, frameMesh);
   let frameBGeo = new THREE.BoxBufferGeometry(10 * 2, 70 * 2, 10 * 2);
@@ -118,9 +118,9 @@ THREE.pFrame3 = function (PositionX, PositionY, PositionZ, Orientation) {
 };
 
 //wheelchair
-THREE.wheelChair = function (PositionX, PositionY, PositionZ, Orientation) {
+export const wheelChair = function (PositionX, PositionY, PositionZ, Orientation) {
   let wheelGeo = new THREE.CylinderBufferGeometry(50 * 1.8, 50 * 1.8, 4 * 1.8, 24);
-  let wheelMesh = new THREE.MeshPhongMaterial({ map: THREE.ImageUtils.loadTexture("./assets/images/wheel.png") });
+  let wheelMesh = new THREE.MeshPhongMaterial({ map: new THREE.TextureLoader().load("./assets/images/wheel.png") });
   let wheel1 = new THREE.Mesh(wheelGeo, wheelMesh);
   wheel1.rotateZ(Math.PI / 2);
   wheel1.position.set(42 * 1.8, -25 * 1.8, -10 * 1.8);
@@ -129,7 +129,7 @@ THREE.wheelChair = function (PositionX, PositionY, PositionZ, Orientation) {
   wheel2.position.set(-42 * 1.8, -25 * 1.8, -10 * 1.8);
 
   let tireGeo = new THREE.TorusBufferGeometry(50 * 1.8, 4 * 1.8, 24, 24);
-  let tireMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture("./assets/images/tire.png") });
+  let tireMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load("./assets/images/tire.png") });
   let tire1 = new THREE.Mesh(tireGeo, tireMesh);
   tire1.rotateY(Math.PI / 2);
   tire1.position.set(-42 * 1.8, -25 * 1.8, -10 * 1.8);
@@ -138,19 +138,19 @@ THREE.wheelChair = function (PositionX, PositionY, PositionZ, Orientation) {
   tire2.position.set(42 * 1.8, -25 * 1.8, -10 * 1.8);
 
   let chairSeatGeo = new THREE.BoxBufferGeometry(75 * 1.8, 8 * 1.8, 75 * 1.8);
-  let chairSeatMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/leather.jpg') });
+  let chairSeatMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/leather.jpg') });
   let chairSeat = new THREE.Mesh(chairSeatGeo, chairSeatMesh);
   chairSeat.position.set(PositionX, PositionY, PositionZ);
   chairSeat.rotateY(Math.PI / Orientation);
 
   let backGeo = new THREE.BoxBufferGeometry(75 * 1.8, 6 * 1.8, 90 * 1.8);
-  let backMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/back.jpeg') });
+  let backMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/back.jpeg') });
   let back = new THREE.Mesh(backGeo, backMesh);
   back.rotateX(Math.PI / 2.8);
   back.position.set(0, 30 * 1.8, -40 * 1.8);
 
   let handleGeo = new THREE.CylinderBufferGeometry(4 * 1.8, 4 * 1.8, 20 * 1.8, 16);
-  let handleMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture("./assets/images/tire.png") });
+  let handleMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load("./assets/images/tire.png") });
   let handleRight = new THREE.Mesh(handleGeo, handleMesh);
   handleRight.rotateX(Math.PI / 2);
   handleRight.position.set(-35 * 1.8, 60 * 1.8, -65 * 1.8);
@@ -160,7 +160,7 @@ THREE.wheelChair = function (PositionX, PositionY, PositionZ, Orientation) {
   handleLeft.position.set(35 * 1.8, 60 * 1.8, -65 * 1.8);
 
   let axleGeo = new THREE.BoxBufferGeometry(80 * 1.8, 2 * 1.8, 2 * 1.8);
-  let axleMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/steel1.jpeg') });
+  let axleMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/steel1.jpeg') });
   let axle = new THREE.Mesh(axleGeo, axleMesh);
   axle.position.set(0, -30 * 1.8, -10 * 1.8);
 
@@ -176,17 +176,17 @@ THREE.wheelChair = function (PositionX, PositionY, PositionZ, Orientation) {
 };
 
 // surgery table
-THREE.surgeryTable = function (PositionX, PositionY, PositionZ, Orientation) {
+export const surgeryTable = function (PositionX, PositionY, PositionZ, Orientation) {
 
 
   var baseGeo = new THREE.CylinderBufferGeometry(80 * 1.5, 100 * 1.5, 40 * 1.5, 12);
-  var baseMat = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/steel1.jpeg') });
+  var baseMat = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/steel1.jpeg') });
   var base = new THREE.Mesh(baseGeo, baseMat);
   base.position.set(PositionX, PositionY, PositionZ);
   base.rotateY(Math.PI / Orientation);
 
   var connector1Geo = new THREE.CylinderBufferGeometry(5 * 1.5, 5 * 1.5, 140 * 1.5, 240);
-  var connector1Mesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/slab2.jpg') }
+  var connector1Mesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/slab2.jpg') }
   );
   var connector1 = new THREE.Mesh(connector1Geo, connector1Mesh);
   var connector2 = new THREE.Mesh(connector1Geo, connector1Mesh);
@@ -196,7 +196,7 @@ THREE.surgeryTable = function (PositionX, PositionY, PositionZ, Orientation) {
   connector2.position.set(50 * 1.5, 60 * 1.5, 20 * 1.5);
 
   var connector3Geo = new THREE.CylinderBufferGeometry(5 * 1.5, 5 * 1.5, 200 * 1.5, 240);
-  var connector3Mesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/steel1.jpeg') }
+  var connector3Mesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/steel1.jpeg') }
   );
 
   var connector3 = new THREE.Mesh(connector3Geo, connector3Mesh);
@@ -207,20 +207,20 @@ THREE.surgeryTable = function (PositionX, PositionY, PositionZ, Orientation) {
   connector4.position.set(-50 * 1.5, 80 * 1.5, -30 * 1.5);
 
   var slabGeo = new THREE.BoxBufferGeometry(150 * 1.5, 8 * 1.5, 300 * 1.5);
-  var slabMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/slab2.jpg') });
+  var slabMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/slab2.jpg') });
   var slab = new THREE.Mesh(slabGeo, slabMesh);
   slab.position.set(0, 130 * 1.5, 0);
   slab.rotateX(Math.PI / 13);
 
   var headRestGeo = new THREE.BoxBufferGeometry(150 * 1.5, 8 * 1.5, 75 * 1.5);
-  var headRestMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/slab3.jpg') });
+  var headRestMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/slab3.jpg') });
   var headRest = new THREE.Mesh(headRestGeo, headRestMesh);
   headRest.position.set(0, 180 * 1.5, -170 * 1.5);
   headRest.rotateX(Math.PI / 7);
 
   var shackleLegsGeo = new THREE.CylinderBufferGeometry(12 * 1.5, 12 * 1.5, 12 * 1.5, 12, 3, false, 1.4, 3.5);
   var shackleArmsGeo = new THREE.CylinderBufferGeometry(10 * 1.5, 10 * 1.5, 10 * 1.5, 10, 3, false, 1.4, 3.5);
-  var shackleMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/steel1.jpeg') });
+  var shackleMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/steel1.jpeg') });
   var shackleLeftLeg = new THREE.Mesh(shackleLegsGeo, shackleMesh);
   shackleLeftLeg.position.set(30 * 1.5, 115 * 1.5, 80 * 1.5);
   shackleLeftLeg.rotateX(Math.PI / 1.5);
@@ -252,26 +252,26 @@ THREE.surgeryTable = function (PositionX, PositionY, PositionZ, Orientation) {
 
 };
 //tools table
-THREE.toolsTable = function (PositionX, PositionY, PositionZ, Orientation) {
+export const toolsTable = function (PositionX, PositionY, PositionZ, Orientation) {
 
   let toolsBaseGeo = new THREE.BoxBufferGeometry(50 * 1.5, 8 * 1.5, 70 * 1.5);
-  let toolsBaseMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/steel1.jpeg') });
+  let toolsBaseMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/steel1.jpeg') });
   let toolsBase = new THREE.Mesh(toolsBaseGeo, toolsBaseMesh);
   toolsBase.position.set(PositionX, PositionY, PositionZ);
   toolsBase.rotateY(Orientation);
 
   let toolsStalkGeo = new THREE.CylinderBufferGeometry(4 * 1.5, 4 * 1.5, 130 * 1.5);
-  let toolsStalkMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/steel1.jpeg') });
+  let toolsStalkMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/steel1.jpeg') });
   let toolsStalk = new THREE.Mesh(toolsStalkGeo, toolsStalkMesh);
   toolsStalk.position.set(0, 65 * 1.5, 25 * 1.5);
 
   let toolsBinGeo = new THREE.BoxBufferGeometry(60 * 1.5, 4 * 1.5, 45 * 1.5);
-  let toolsBinMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/surgerytools.jpg') });
+  let toolsBinMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/surgerytools.jpg') });
   let toolsBin = new THREE.Mesh(toolsBinGeo, toolsBinMesh);
   toolsBin.position.set(0 * 1.5, 130 * 1.5, 5 * 1.5);
 
   let toolsLipFrontGeo = new THREE.CylinderBufferGeometry(4 * 1.5, 4 * 1.5, 60 * 1.5, 3, 6, false, 7.8, 3.2);
-  let toolsLipMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/slab2.jpg') });
+  let toolsLipMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/slab2.jpg') });
   let toolsLipFront = new THREE.Mesh(toolsLipFrontGeo, toolsLipMesh);
   toolsLipFront.rotateZ(Math.PI / 2);
   toolsLipFront.position.set(0, 0, -22.5 * 1.5);
@@ -305,11 +305,11 @@ THREE.toolsTable = function (PositionX, PositionY, PositionZ, Orientation) {
 };
 // door frame
 
-THREE.doorSimple = function (PositionX, PositionY, PositionZ, Orientation) {
+export const doorSimple = function (PositionX, PositionY, PositionZ, Orientation) {
 
 
   let pivot = new THREE.BoxBufferGeometry(1, 1, 1);
-  let pivotMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/door931-fixed.jpg') });
+  let pivotMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/door931-fixed.jpg') });
   let pivotPoint = new THREE.Mesh(pivot, pivotMesh);
   if (Orientation === 2) {
     pivotPoint.position.set(PositionX, PositionY, PositionZ + 100);
@@ -321,33 +321,33 @@ THREE.doorSimple = function (PositionX, PositionY, PositionZ, Orientation) {
 
 
   let doorGeo = new THREE.BoxBufferGeometry(100 * 2, 250 * 2, 20 * 2);
-  let doorMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/door931-fixed.jpg') });
+  let doorMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/door931-fixed.jpg') });
   let door = new THREE.Mesh(doorGeo, doorMesh);
   door.position.set(100, 0, 0);
   //door.rotateY(Math.PI / Orientation);
   pivotPoint.add(door);
 
   let zero = new THREE.BoxBufferGeometry(1, 1, 1);
-  let zeroMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/door931-fixed.jpg') });
+  let zeroMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/door931-fixed.jpg') });
   let zeroPoint = new THREE.Mesh(zero, zeroMesh);
   zeroPoint.position.set(PositionX, PositionY, PositionZ);
   zeroPoint.rotateY(Math.PI / Orientation);
 
   let doorFrameTopGeo = new THREE.BoxBufferGeometry(100 * 2, 20 * 2, 30 * 2);
-  let doorFrameTopMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/steel1.jpeg') });
+  let doorFrameTopMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/steel1.jpeg') });
   let doorFrameTop = new THREE.Mesh(doorFrameTopGeo, doorFrameTopMesh);
   zeroPoint.add(doorFrameTop);
   doorFrameTop.position.set(0, 125 * 2, 0);
 
   let overDoorGeo = new THREE.BoxBufferGeometry(260, 300, 70);
-  let overDoorMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture("./assets/images/doorbricks.jpg") });
+  let overDoorMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load("./assets/images/doorbricks.jpg") });
   let wallOverPiece = new THREE.Mesh(overDoorGeo, overDoorMesh);
   doorFrameTop.add(wallOverPiece);
   wallOverPiece.position.set(0, 160, 0);
 
 
   let doorFrameSidesGeo = new THREE.BoxBufferGeometry(20 * 2, 270 * 2, 30 * 2);
-  let doorFrameSidesMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/steel1.jpeg') });
+  let doorFrameSidesMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/steel1.jpeg') });
   let doorFrameLeft = new THREE.Mesh(doorFrameSidesGeo, doorFrameSidesMesh);
   let doorFrameRight = new THREE.Mesh(doorFrameSidesGeo, doorFrameSidesMesh);
   zeroPoint.add(doorFrameLeft);
@@ -358,16 +358,16 @@ THREE.doorSimple = function (PositionX, PositionY, PositionZ, Orientation) {
 };
 
 // key
-THREE.key = function (PositionX, PositionY, PositionZ, Orientation) {
+export const key = function (PositionX, PositionY, PositionZ, Orientation) {
 
   let keyRingGeo = new THREE.TorusBufferGeometry(10, 3, 3, 100);
-  let keyRingMaterial = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/gold.jpg') });
+  let keyRingMaterial = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/gold.jpg') });
   let keyRing = new THREE.Mesh(keyRingGeo, keyRingMaterial);
   keyRing.position.set(PositionX, PositionY, PositionZ);
   keyRing.rotateY(Math.PI / Orientation);
 
   let keyStalkGeo = new THREE.CylinderBufferGeometry(3, 3, 50, 14);
-  let keyStalkMaterial = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/gold.jpg') });
+  let keyStalkMaterial = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/gold.jpg') });
   let keyStalk = new THREE.Mesh(keyStalkGeo, keyStalkMaterial);
   keyStalk.rotateX(Math.PI / 2);
   keyStalk.rotateZ(Math.PI / 2);
@@ -375,7 +375,7 @@ THREE.key = function (PositionX, PositionY, PositionZ, Orientation) {
   keyRing.add(keyStalk);
 
   let keyTooth1Geo = new THREE.BoxBufferGeometry(5, 5, 3);
-  let keyTooth1Mesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/gold.jpg') });
+  let keyTooth1Mesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/gold.jpg') });
   let keyTooth1 = new THREE.Mesh(keyTooth1Geo, keyTooth1Mesh);
   keyTooth1.position.set(40, -5, 0);
 
@@ -391,9 +391,9 @@ THREE.key = function (PositionX, PositionY, PositionZ, Orientation) {
 
 // chair
 
-THREE.chair = function (PositionX, PositionY, PositionZ, Orientation) {
+export const chair = function (PositionX, PositionY, PositionZ, Orientation) {
   let chairGeo = new THREE.BoxBufferGeometry(76 * 1.9, 12 * 1.9, 76 * 1.9);
-  let chairMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/chairwood.jpg') });
+  let chairMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/chairwood.jpg') });
   let chair = new THREE.Mesh(chairGeo, chairMesh);
   chair.position.set(PositionX, PositionY, PositionZ);
   chair.rotateY(Math.PI / Orientation);
@@ -436,23 +436,23 @@ THREE.chair = function (PositionX, PositionY, PositionZ, Orientation) {
 
 // bed
 
-THREE.bed = function (PositionX, PositionY, PositionZ, Orientation) {
+export const bed = function (PositionX, PositionY, PositionZ, Orientation) {
 
 
   let mattressGeo = new THREE.BoxBufferGeometry(240 * 2.5, 36 * 2.5, 120 * 2.5);
-  let mattressMaterial = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/dirty-cloth.jpg') });
+  let mattressMaterial = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/dirty-cloth.jpg') });
   let mattress = new THREE.Mesh(mattressGeo, mattressMaterial);
   mattress.position.set(PositionX, PositionY, PositionZ);
   mattress.rotateY(Orientation);
 
   let bedframeGeo = new THREE.BoxBufferGeometry(252 * 2.5, 9 * 2.5, 132 * 2.5);
-  let bedframeMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/woodtable1.jpg') });
+  let bedframeMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/woodtable1.jpg') });
   let bedframe = new THREE.Mesh(bedframeGeo, bedframeMesh);
   mattress.add(bedframe);
   bedframe.position.set(0, -20 * 2.5, 0);
 
   let bedLegGeo = new THREE.CylinderGeometry(9 * 2.5, 9 * 2.5, 30 * 2.5);
-  let bedLegMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/woodtable1.jpg') });
+  let bedLegMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/woodtable1.jpg') });
   let bedLeg1 = new THREE.Mesh(bedLegGeo, bedLegMesh);
   let bedLeg2 = new THREE.Mesh(bedLegGeo, bedLegMesh);
   let bedLeg3 = new THREE.Mesh(bedLegGeo, bedLegMesh);
@@ -467,7 +467,7 @@ THREE.bed = function (PositionX, PositionY, PositionZ, Orientation) {
   bedLeg4.position.set(-120 * 2.5, -30 * 2.5, -60 * 2.5);
 
   let headboardGeo = new THREE.BoxGeometry(15 * 2.5, 90 * 2.5, 132 * 2.5);
-  let headboardMesh = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture('./assets/images/woodtable1.jpg') });
+  let headboardMesh = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load('./assets/images/woodtable1.jpg') });
   let headboard = new THREE.Mesh(headboardGeo, headboardMesh);
   mattress.add(headboard);
   headboard.position.set(-122 * 2.5, 30 * 2.5, 0);
@@ -476,7 +476,7 @@ THREE.bed = function (PositionX, PositionY, PositionZ, Orientation) {
 
 }
 
-THREE.wall = function (Xcoord1, Xcoord2, HEIGHT, Zcoord1, Zcoord2) {
+export const wall = function (Xcoord1, Xcoord2, HEIGHT, Zcoord1, Zcoord2) {
   let xLength, zLength, xPosition, zPosition;
   xLength = Math.abs(Xcoord1 - Xcoord2);
   zLength = Math.abs(Zcoord1 - Zcoord2);
@@ -484,7 +484,7 @@ THREE.wall = function (Xcoord1, Xcoord2, HEIGHT, Zcoord1, Zcoord2) {
   zPosition = (Zcoord1 + Zcoord2) / 2;
 
   let wallsizing = new THREE.BoxBufferGeometry(xLength, HEIGHT, zLength);
-  let wallskin = new THREE.MeshLambertMaterial({ map: THREE.ImageUtils.loadTexture("./assets/images/bricksseamless.jpg") });
+  let wallskin = new THREE.MeshLambertMaterial({ map: new THREE.TextureLoader().load("./assets/images/bricksseamless.jpg") });
   let wallpiece = new THREE.Mesh(wallsizing, wallskin);
 
   wallpiece.position.set(xPosition, HEIGHT / 2, zPosition);

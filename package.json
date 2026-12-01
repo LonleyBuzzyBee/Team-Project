@@ -1,44 +1,22 @@
 {
-  "homepage": "http://Chuber42.github.io/REPONAME",
-  "name": "blank",
-  "version": "1.0.0",
-  "description": "",
-  "main": "main.js",
+  "name": "the-experiment",
+  "version": "1.1.0",
+  "private": true,
   "scripts": {
-    "build": "webpack --mode development",
-    "start": "npm run build && webpack-dev-server --open --mode development",
-    "lint": "eslint src/*.js",
-    "test": "jest",
-    "debug": "node --inspect-brk node_modules/jest/bin/jest --runInBand",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@babel/core": "^7.6.4",
-    "@babel/plugin-transform-modules-commonjs": "^7.6.0",
-    "clean-webpack-plugin": "^3.0.0",
-    "css-loader": "^3.2.0",
-    "dotenv-webpack": "^1.7.0",
-    "eslint": "^6.3.0",
-    "eslint-loader": "^3.0.0",
-    "file-loader": "^1.1.6",
-    "gh-pages": "^2.2.0",
-    "html-loader": "^0.5.5",
-    "html-webpack-plugin": "^3.2.0",
-    "jest": "^24.9.0",
-    "style-loader": "^1.0.0",
-    "uglifyjs-webpack-plugin": "^2.2.0",
-    "webpack": "4.39.3",
-    "webpack-cli": "^3.3.8",
-    "webpack-dev-server": "^3.8.0"
+    "dev": "webpack serve --mode development --host 0.0.0.0 --port 3014",
+    "build": "webpack --mode production",
+    "test": "node --test"
   },
   "dependencies": {
-    "bootstrap": "^4.4.1",
-    "jquery": "^3.5.0",
-    "popper.js": "^1.16.1",
-    "three": "^0.115.0"
+    "jquery": "^3.7.1",
+    "three": "^0.125.0"
+  },
+  "devDependencies": {
+    "css-loader": "^7.1.5",
+    "html-webpack-plugin": "^5.6.8",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0"
   }
 }

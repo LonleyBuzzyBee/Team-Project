@@ -7,11 +7,6 @@ import "./sounds/team-week-game-metal.mp3"; import "./sounds/happy-end.mp3";
 import "./images/outside.png"; import "./images/trees.jpg";
 import "./images/disturbed.jpg"; import "./images/doorbricks.jpg";
 import * as THREE from 'three';
-import t from './main.js';
-import scene from './main.js';
-import setupScene from './main.js';
-import addObjectDynamically from "./main.js";
-import changeMovementSpeed from "./main.js";
 import { cam } from './main.js';
 
 
